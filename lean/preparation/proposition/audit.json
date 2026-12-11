@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Strength zero is tautological for a single unit-weight point and is omitted by the frozen positive-strength wording. Odd strengths lie outside this conjecture.",
+      "clause": "even-strength-and-dimensions",
+      "conclusion": "At each even strength the conjecture asserts existence of a saturating design above every finite dimension threshold.",
+      "definitions": "Twice a positive natural half-strength runs through the positive even strengths, and an unbounded subset of the positive integers is infinite.",
+      "dependencies": "The quantifier equivalence uses the order on the natural numbers. Saturation refers to Proposition Two dot Thirteen and the projective toric moment conditions.",
+      "hypotheses": "The half-strength is positive and each chosen dimension is a positive natural number. The conjecture supplies no group or prime-power restriction.",
+      "nonvacuity": "The dimension threshold ranges over all natural numbers. One fixed finite dimension cannot meet all these thresholds, even if it admits a tight design.",
+      "quantifiers": "Every positive half-strength is fixed first, and each natural dimension threshold is then followed by a potentially different choice of larger dimension and design.",
+      "scope_and_credit": "Conjecture Two dot Fifteen on page eight is by Iosue, Mooney, Ehrenberg and Gorshkov. Section Five restates it and asks separately about all dimensions at strength two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The summation includes both endpoints, and the binomial term is zero when its lower index exceeds its upper index. For dimension one the displayed size is one.",
+      "clause": "cardinality-bound",
+      "conclusion": "The number of distinct points equals the root-lattice crystal ball number appearing in the lower bound. Exact equality expresses saturation.",
+      "definitions": "Equation Thirteen uses the square of the first binomial factor times a second binomial factor. The first upper index is dimension minus one.",
+      "dependencies": "Equation Thirteen supplies the formula and Proposition Two dot Thirteen supplies the lower bound. Lean uses natural binomial coefficients and a finite sum.",
+      "hypotheses": "The dimension is positive and summation indices are at most the half-strength. Within this range the Lean upper index of the second binomial is the same integer as in the paper.",
+      "nonvacuity": "The zero-index summand is positive for every allowed dimension and strength, so the prescribed cardinality excludes the empty set.",
+      "quantifiers": "The cardinality equality is inside each existential witness above the threshold. The finite sum includes every index from zero through the half-strength.",
+      "scope_and_credit": "The source article proves the lower bound and the uniformity consequence at equality. The authors conjecture attainment in infinitely many dimensions at each even strength.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the quotient has its single zero representative. Dimension zero is excluded by the chosen witness and the frozen statement.",
+      "clause": "projective-torus",
+      "conclusion": "Finite sets of the first-coordinate-zero representatives have the same cardinality and projective points as the corresponding finite sets in the quotient.",
+      "definitions": "Each coordinate lies in the additive circle of angles modulo a full turn. Subtracting the first coordinate from every coordinate selects the unique representative of each diagonal coset.",
+      "dependencies": "Definition Two dot Four gives the diagonal quotient and the discussion around Equation Five chooses the first-coordinate-zero representatives.",
+      "hypotheses": "The dimension is positive, so a first coordinate exists. The quotient identifies tuples by a common additive phase in every coordinate.",
+      "nonvacuity": "Each coset has a representative obtained by a diagonal translation, and two representatives both anchored at zero in the same coset are equal.",
+      "quantifiers": "Every element of the finite set is constrained at its first coordinate, and the construction uses the same positive dimension for all the points in that set.",
+      "scope_and_credit": "The quotient and its representatives come from the same four-author paper. The Lean coordinate convention changes the first index from one to zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Weights outside the finite set are irrelevant. A zero-weight point at saturation would be removable while preserving all tests, contradicting the lower bound.",
+      "clause": "finite-weighted-design",
+      "conclusion": "The Lean data represent a finite weighted design on the same phase representatives, with the precise cardinality checked separately.",
+      "definitions": "A finite discrete measure evaluates a test function by summing its value at each distinct point multiplied by the point weight.",
+      "dependencies": "Definition Two dot Five gives the Haar moment equality. Equation Five evaluates the target moments, and the proof of Proposition Two dot Thirteen writes the discrete integral as a sum.",
+      "hypotheses": "Only weights of points in the set enter the definition. Nonnegative weights are allowed and total mass is fixed by the constant test.",
+      "nonvacuity": "There are index tuples because the dimension is positive. Taking both tuples equal makes the character constant and forces the sum of weights to be one.",
+      "quantifiers": "For each chosen finite set there is one real-valued weight function. Nonnegativity is required for every set member and all moments use that same function.",
+      "scope_and_credit": "The finite weighted formulation is used by the source authors. Their Proposition Two dot Fourteen derives uniform weights at saturation, so uniformity need not be added as a hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal tuples give the constant moment. Permuting tuple entries preserves multiplicities, and differing multiplicities select the zero branch.",
+      "clause": "moment-identity",
+      "conclusion": "The moment is one for equal multiplicities and zero otherwise, which is the normalized Haar evaluation in the two branches of Equation Five.",
+      "definitions": "Lean counts occurrences by filtering the index set. Its angle map into the complex circle gives the exponential of the imaginary unit times the sum of paired phase differences.",
+      "dependencies": "Equation Five follows from the Haar character integral on the quotient. Lean expresses the same sum in the additive angle group, then coerces the resulting circle value into the complex numbers.",
+      "hypotheses": "Both tuples have the same prescribed length and may repeat indices. The weighted sum runs over the finite set of anchored phase representatives.",
+      "nonvacuity": "Equal tuples exist at every permitted dimension. Identical entrywise differences force the weight normalization, ruling out an identically zero measure.",
+      "quantifiers": "The tests range over every pair of functions from the strength index set to the dimension index set. Each coordinate value is checked for equality of its multiplicity.",
+      "scope_and_credit": "This is the finite specialization of the moment condition in the four-author paper. It supplies the design condition used by the conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f6c679d812a6f86d7c74db0f0407ebcb3dee00614a20e9f32cb597ea166ff9a8",
+  "repository": "lean4human/L4H-20261211-211656-2C48-TightProjectiveToricDesignsAtEveryEvenStrength",
+  "reviewer_operation": "site-review-yVFUEbB1LgMqzQ-U7Z3911CHZaGeu8YoJSNKMDspC04",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the full positive even-strength conjecture in the frozen statement: the unbounded dimension quantifier, exact cardinality, projective quotient, finite weighted set and both cases of every required moment. These are supported by Conjecture Two dot Fifteen, Proposition Two dot Thirteen, Definitions Two dot Four and Two dot Five and Equations Five and Thirteen. The separate strength two questions in Section Five and the subgroup conjecture on page fifteen have different domains or conclusions.",
+  "source_digest": "f9f2bd59a4b47df305274d28dcf2efbb0162f7b5886fabb8e5571b6d5abf43d9",
+  "target_id": "proposition"
+}

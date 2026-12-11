@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive even integer $t=2s$, there are infinitely many positive integers $n$ for which there exists a finite projective toric $t$-design on $P(T^n)$ with exactly $G_{n-1}(s)$ points, where",
+      "id": "even-strength-and-dimensions",
+      "lean_fragment": "  ∀ s : ℕ, 0 < s → ∀ bound : ℕ,\n    ∃ (n : ℕ) (hn : 0 < n) (X : Finset (Fin n → Real.Angle))\n      (weight : (Fin n → Real.Angle) → ℝ),\n      bound < n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nG_{n-1}(s)=\\sum_{j=0}^{s}\\binom{n-1}{j}^{2}\\binom{n-1+s-j}{s-j}.\n$$",
+      "id": "cardinality-bound",
+      "lean_fragment": "      X.card =\n        Finset.sum (Finset.range (s + 1)) (fun j =>\n          (Nat.choose (n - 1) j) ^ 2 * Nat.choose (n - 1 + (s - j)) (s - j)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T=\\mathbb{R}/(2\\pi\\mathbb{Z})$ and let $P(T^n)=T^n/T$, where the denominator is the diagonal copy of $T$. Represent each point by the unique phase tuple $\\phi$ with $\\phi_1=0$.",
+      "id": "projective-torus",
+      "lean_fragment": "    ∃ (n : ℕ) (hn : 0 < n) (X : Finset (Fin n → Real.Angle))\n      (weight : (Fin n → Real.Angle) → ℝ),\n      bound < n ∧\n      X.card =\n        Finset.sum (Finset.range (s + 1)) (fun j =>\n          (Nat.choose (n - 1) j) ^ 2 * Nat.choose (n - 1 + (s - j)) (s - j)) ∧\n      (∀ φ ∈ X, φ ⟨0, hn⟩ = 0 ∧ 0 ≤ weight φ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite projective toric $t$-design is a finite set $X$ of such points with nonnegative real weights $w_\\phi$",
+      "id": "finite-weighted-design",
+      "lean_fragment": "    ∃ (n : ℕ) (hn : 0 < n) (X : Finset (Fin n → Real.Angle))\n      (weight : (Fin n → Real.Angle) → ℝ),\n      bound < n ∧\n      X.card =\n        Finset.sum (Finset.range (s + 1)) (fun j =>\n          (Nat.choose (n - 1) j) ^ 2 * Nat.choose (n - 1 + (s - j)) (s - j)) ∧\n      (∀ φ ∈ X, φ ⟨0, hn⟩ = 0 ∧ 0 ≤ weight φ) ∧\n      ∀ a b : Fin (2 * s) → Fin n,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfying the following moment identity for every pair of index tuples $a,b\\in\\{1,\\ldots,n\\}^t$, with repeated indices allowed.\n\n$$\n\\sum_{\\phi\\in X}w_\\phi\\exp\\!\\left(\\mathrm{i}\\sum_{j=1}^{t}(\\phi_{a_j}-\\phi_{b_j})\\right)\n=\\begin{cases}\n1 & \\text{if the index multiplicities agree},\\\\\n0 & \\text{otherwise}.\n\\end{cases}\n$$\n\nThe index multiplicities agree when each index occurs equally often in both tuples. Taking $a=b$ gives total weight one.",
+      "id": "moment-identity",
+      "lean_fragment": "      ∀ a b : Fin (2 * s) → Fin n,\n        let sameMultiplicities :=\n          ∀ k : Fin n,\n            (Finset.univ.filter (fun j => a j = k)).card =\n              (Finset.univ.filter (fun j => b j = k)).card\n        let moment :=\n          Finset.sum X (fun φ =>\n            (weight φ : ℂ) *\n              (Real.Angle.toCircle\n                (Finset.sum (Finset.univ : Finset (Fin (2 * s)))\n                  (fun j => φ (a j) - φ (b j))) : ℂ))\n        (sameMultiplicities → moment = 1) ∧ (¬ sameMultiplicities → moment = 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-faaf2435ac40465fab9c139c0adbe106ba802667",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement asks whether, at each positive even strength, designs attaining the known cardinality bound exist in arbitrarily large finite dimensions.",
+      "credit": "Joseph T. Iosue, T. C. Mooney, Adam Ehrenberg and Alexey V. Gorshkov proposed the conjecture, proved the lower bound, and used Singer sets to establish the strength two case.",
+      "motivation": "Projective toric designs replace Haar integration of balanced trigonometric monomials by a finite weighted sum. The conjecture asks how small such designs can be at even strength.",
+      "statement": "For every positive even integer $t=2s$, there are infinitely many positive integers $n$ for which there exists a finite projective toric $t$-design on $P(T^n)$ with exactly $G_{n-1}(s)$ points, where\n\n$$\nG_{n-1}(s)=\\sum_{j=0}^{s}\\binom{n-1}{j}^{2}\\binom{n-1+s-j}{s-j}.\n$$",
+      "title": "Tight projective toric designs in infinitely many dimensions at each even strength"
+    },
+    "zh": {
+      "contribution": "冻结题面询问每个正偶数阶是否都有达到已知点数下界的射影环面设计，且这类设计可以出现在任意大的有限维数中。",
+      "credit": "约瑟夫·伊奥苏、T. C. 穆尼、亚当·埃伦伯格和阿列克谢·戈尔什科夫提出猜想并证明点数下界，又利用辛格集构造解决了二阶情形。",
+      "motivation": "射影环面设计用有限加权和重现平衡三角单项式的归一化哈尔积分。猜想研究偶数阶时这种设计所需的最少点数。",
+      "statement": "对每个正偶数 $t=2s$，都有无穷多个正整数 $n$，使得 $P(T^n)$ 上存在恰有 $G_{n-1}(s)$ 个点的有限射影环面 $t$ 设计，其中\n\n$$\nG_{n-1}(s)=\\sum_{j=0}^{s}\\binom{n-1}{j}^{2}\\binom{n-1+s-j}{s-j}.\n$$",
+      "title": "每个偶数阶的射影环面设计能在无穷多个维数达到点数下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-211656-2C48-TightProjectiveToricDesignsAtEveryEvenStrength",
+  "review_scope": {
+    "boundary_cases": "The positive-strength scope omits the tautological zero-strength case and leaves odd strength outside the conjecture. The boundary dimension one has one quotient point, and moment tests allow repeated indices.",
+    "correspondence": {
+      "conclusion": "For any dimension threshold there is a larger dimension with a projective toric design whose number of points equals the lower bound.",
+      "correspondence": "A natural half-strength and an arbitrary threshold encode the outer quantifiers. The finite set, its weights, the binomial sum and the two character-moment cases encode the witness.",
+      "definitions": "Definitions Two dot Four and Two dot Five specify the projective torus and design moments. Equations Five and Thirteen supply the moments and the exact binomial count.",
+      "hypotheses": "Fix a positive even strength. Each witness has a positive finite dimension, distinct points represented by anchored phases, and nonnegative weights satisfying every prescribed moment test.",
+      "reviewer": "site-review-yVFUEbB1LgMqzQ-U7Z3911CHZaGeu8YoJSNKMDspC04",
+      "scope": "This review covers the even-strength conjecture of the four source authors. Their separate all-dimensions strength two question and their subgroup conjecture have their own hypotheses and conclusions.",
+      "source_statement": "Conjecture Two dot Fifteen on page eight asserts saturation of the bound in infinitely many dimensions at each even strength. Section Five asks whether it can be proved."
+    },
+    "dependencies": "The statement uses the quotient description, Haar evaluation and cardinality bound from the source paper. Lean expresses them with Mathlib angle, complex, natural binomial and finite set operations.",
+    "domains": "Strength and dimension are positive integers, thresholds are natural numbers, phases are real angles modulo a full turn, and the finite set has real weights. All moments take complex values.",
+    "nonvacuity": "The arbitrary threshold enforces genuinely unbounded dimensions. The constant moment normalizes the weights, and the prescribed binomial count is always positive.",
+    "preparer": "site-publication-faaf2435ac40465fab9c139c0adbe106ba802667",
+    "reviewer": "site-review-yVFUEbB1LgMqzQ-U7Z3911CHZaGeu8YoJSNKMDspC04",
+    "source_sha256": "f9f2bd59a4b47df305274d28dcf2efbb0162f7b5886fabb8e5571b6d5abf43d9",
+    "target_digest": "5ea43b6bfd3d844d7033e6b13ceac3b757ebdb582dc3c10bd0369eed28b19177"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joseph T. Iosue",
+      "T. C. Mooney",
+      "Adam Ehrenberg",
+      "Alexey V. Gorshkov"
+    ],
+    "locator": "Page Eight, Section Two, subsection Two, Conjecture Two dot Fifteen. See Proposition Two dot Thirteen and Equation Thirteen on the same page, Definition Two dot Five on page Four, Equation Five on page Five, and Section Five on page Sixteen.",
+    "path": "README.md",
+    "prior_credit": "Iosue, Mooney, Ehrenberg and Gorshkov proposed the conjecture and proved the cardinality bound. Their construction from Singer sets establishes the strength two case.",
+    "revision": "faaf2435ac40465fab9c139c0adbe106ba802667",
+    "sha256": "f9f2bd59a4b47df305274d28dcf2efbb0162f7b5886fabb8e5571b6d5abf43d9"
+  },
+  "source_digest": "f9f2bd59a4b47df305274d28dcf2efbb0162f7b5886fabb8e5571b6d5abf43d9",
+  "sources": {
+    "README.md": {
+      "sha256": "f9f2bd59a4b47df305274d28dcf2efbb0162f7b5886fabb8e5571b6d5abf43d9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ s : ℕ, 0 < s → ∀ bound : ℕ,\n    ∃ (n : ℕ) (hn : 0 < n) (X : Finset (Fin n → Real.Angle))\n      (weight : (Fin n → Real.Angle) → ℝ),\n      bound < n ∧\n      X.card =\n        Finset.sum (Finset.range (s + 1)) (fun j =>\n          (Nat.choose (n - 1) j) ^ 2 * Nat.choose (n - 1 + (s - j)) (s - j)) ∧\n      (∀ φ ∈ X, φ ⟨0, hn⟩ = 0 ∧ 0 ≤ weight φ) ∧\n      ∀ a b : Fin (2 * s) → Fin n,\n        let sameMultiplicities :=\n          ∀ k : Fin n,\n            (Finset.univ.filter (fun j => a j = k)).card =\n              (Finset.univ.filter (fun j => b j = k)).card\n        let moment :=\n          Finset.sum X (fun φ =>\n            (weight φ : ℂ) *\n              (Real.Angle.toCircle\n                (Finset.sum (Finset.univ : Finset (Fin (2 * s)))\n                  (fun j => φ (a j) - φ (b j))) : ℂ))\n        (sameMultiplicities → moment = 1) ∧ (¬ sameMultiplicities → moment = 0)\n",
+    "state": "preparing",
+    "target_digest": "5ea43b6bfd3d844d7033e6b13ceac3b757ebdb582dc3c10bd0369eed28b19177"
+  },
+  "target_id": "proposition"
+}

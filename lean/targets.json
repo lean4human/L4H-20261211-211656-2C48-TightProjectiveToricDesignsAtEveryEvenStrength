@@ -24,6 +24,30 @@
           "value": "确定每个偶数阶的射影环面有限三角求积公式是否能在任意大的维数达到精确点数下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive-strength scope omits the tautological zero-strength case and leaves odd strength outside the conjecture. The boundary dimension one has one quotient point, and moment tests allow repeated indices.",
+        "correspondence": {
+          "conclusion": "For any dimension threshold there is a larger dimension with a projective toric design whose number of points equals the lower bound.",
+          "correspondence": "A natural half-strength and an arbitrary threshold encode the outer quantifiers. The finite set, its weights, the binomial sum and the two character-moment cases encode the witness.",
+          "definitions": "Definitions Two dot Four and Two dot Five specify the projective torus and design moments. Equations Five and Thirteen supply the moments and the exact binomial count.",
+          "hypotheses": "Fix a positive even strength. Each witness has a positive finite dimension, distinct points represented by anchored phases, and nonnegative weights satisfying every prescribed moment test.",
+          "reviewer": "site-review-yVFUEbB1LgMqzQ-U7Z3911CHZaGeu8YoJSNKMDspC04",
+          "scope": "This review covers the even-strength conjecture of the four source authors. Their separate all-dimensions strength two question and their subgroup conjecture have their own hypotheses and conclusions.",
+          "source_statement": "Conjecture Two dot Fifteen on page eight asserts saturation of the bound in infinitely many dimensions at each even strength. Section Five asks whether it can be proved."
+        },
+        "dependencies": "The statement uses the quotient description, Haar evaluation and cardinality bound from the source paper. Lean expresses them with Mathlib angle, complex, natural binomial and finite set operations.",
+        "domains": "Strength and dimension are positive integers, thresholds are natural numbers, phases are real angles modulo a full turn, and the finite set has real weights. All moments take complex values.",
+        "evidence": {
+          "audit_sha256": "d6505a9dd78a4ba36f773a5fabdb835f551e85332b697a630e5f80e72bbd8c87",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f6c679d812a6f86d7c74db0f0407ebcb3dee00614a20e9f32cb597ea166ff9a8"
+        },
+        "nonvacuity": "The arbitrary threshold enforces genuinely unbounded dimensions. The constant moment normalizes the weights, and the prescribed binomial count is always positive.",
+        "preparer": "site-publication-faaf2435ac40465fab9c139c0adbe106ba802667",
+        "reviewer": "site-review-yVFUEbB1LgMqzQ-U7Z3911CHZaGeu8YoJSNKMDspC04",
+        "source_sha256": "f9f2bd59a4b47df305274d28dcf2efbb0162f7b5886fabb8e5571b6d5abf43d9",
+        "target_digest": "5ea43b6bfd3d844d7033e6b13ceac3b757ebdb582dc3c10bd0369eed28b19177"
+      },
       "source": {
         "authors": [
           "Joseph T. Iosue",
@@ -37,7 +61,7 @@
         "revision": "faaf2435ac40465fab9c139c0adbe106ba802667",
         "sha256": "f9f2bd59a4b47df305274d28dcf2efbb0162f7b5886fabb8e5571b6d5abf43d9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5ea43b6bfd3d844d7033e6b13ceac3b757ebdb582dc3c10bd0369eed28b19177"
     }
   }
